@@ -24,7 +24,12 @@ const cardVariants = cva(
                 true: 'transition-colors duration-200 hover:border-foreground/20',
                 false: '',
             },
-            padding: { none: 'py-0', sm: 'py-4', md: 'py-6', lg: 'py-8' },
+            padding: {
+                none: 'py-0 [--card-inset:--spacing(6)]',
+                sm: 'py-4 [--card-inset:--spacing(4)]',
+                md: 'py-6 [--card-inset:--spacing(6)]',
+                lg: 'py-8 [--card-inset:--spacing(8)]',
+            },
         },
         defaultVariants: {
             variant: 'default',
@@ -72,7 +77,10 @@ function CardHeader({
 }: React.ComponentProps<'div'> & SlotNameProps) {
     return (
         <div
-            className={cn('gap-1.5 px-6 flex flex-col', className)}
+            className={cn(
+                'gap-1.5 px-[var(--card-inset,--spacing(6))] flex flex-col',
+                className,
+            )}
             {...props}
             data-slot={slotName}
         />
@@ -114,7 +122,7 @@ function CardContent({
 }: React.ComponentProps<'div'> & SlotNameProps) {
     return (
         <div
-            className={cn('px-6', className)}
+            className={cn('px-[var(--card-inset,--spacing(6))]', className)}
             {...props}
             data-slot={slotName}
         />
@@ -128,7 +136,10 @@ function CardFooter({
 }: React.ComponentProps<'div'> & SlotNameProps) {
     return (
         <div
-            className={cn('px-6 flex items-center', className)}
+            className={cn(
+                'px-[var(--card-inset,--spacing(6))] flex items-center',
+                className,
+            )}
             {...props}
             data-slot={slotName}
         />

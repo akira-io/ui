@@ -49,15 +49,23 @@ describe('a bleeding table', () => {
     it('pulls itself out to the edges by the padding a card gives its children', () => {
         renderTable(true);
 
-        expect(container().className).toContain('-mx-6');
-        expect(container().className).toContain('w-[calc(100%+3rem)]');
+        expect(container().className).toContain(
+            'mx-[calc(var(--card-inset,--spacing(6))*-1)]',
+        );
+        expect(container().className).toContain(
+            'w-[calc(100%+var(--card-inset,--spacing(6))*2)]',
+        );
     });
 
     it('puts that padding back on the outer cells, so the content stays aligned', () => {
         renderTable(true);
 
-        expect(container().className).toContain('[&_td:first-child]:pl-6');
-        expect(container().className).toContain('[&_th:last-child]:pr-6');
+        expect(container().className).toContain(
+            '[&_td:first-child]:pl-[var(--card-inset,--spacing(6))]',
+        );
+        expect(container().className).toContain(
+            '[&_th:last-child]:pr-[var(--card-inset,--spacing(6))]',
+        );
     });
 
     it('drops the surface of its own, because the card already draws one', () => {
@@ -112,7 +120,7 @@ describe('a table that does not bleed', () => {
     it('keeps the surface and the margins it always had', () => {
         renderTable(false);
 
-        expect(container().className).not.toContain('-mx-6');
+        expect(container().className).not.toContain('--card-inset');
         expect(container().className).toContain('rounded-3xl');
         expect(container().className).toContain('bg-card');
     });

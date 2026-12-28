@@ -299,6 +299,22 @@ and marks its child with `data-field-control="true"` instead.
 - **`confirm-dialog`**, **`combobox`**, **`field`**, **`field-error`**, **`password-input`**: additions to the
   stock shadcn/ui set, kept because enough consuming apps needed them.
 
+## Card padding
+
+`padding` sets the margin on all four sides of a `Card`, so the content sits the same distance from every edge.
+
+| `padding` | Top and bottom | Left and right |
+| --- | --- | --- |
+| `none` | 0 | 24 px |
+| `sm` | 16 px | 16 px |
+| `md` (default) | 24 px | 24 px |
+| `lg` | 32 px | 32 px |
+
+`Card` publishes the side margin as `--card-inset`, and `CardHeader`, `CardContent`, `CardFooter` and
+`Table bleed` read it, so they stay aligned at every size. Outside a `Card` they fall back to 24 px. A
+`px-*` class on one of the parts still wins for that part. `none` drops only the vertical padding: content
+that should touch the sides goes straight in the `Card`, without `CardContent`.
+
 ## Table bleed
 
 A table inside a `Card` sits inside the card's horizontal padding, so its rows stop short of the card edges
@@ -325,8 +341,8 @@ and its first column does not line up with the card title. `bleed` fixes both at
 - **`data-bleed` marks it**, next to `data-inset` and `data-flat` on `Card`, for a consumer that needs to
   style around it.
 
-The padding it assumes is the one `CardHeader`, `CardContent` and `CardFooter` use, and it is assumed, not
-measured. A container with different horizontal padding needs its own margins rather than this prop:
+The padding it assumes is the one `CardHeader`, `CardContent` and `CardFooter` use (see
+[Card padding](#card-padding)), and it is assumed, not measured. A container with different horizontal padding needs its own margins rather than this prop:
 `DataTable`, which pads its own shell by a different amount, is one of those and does not use `bleed`.
 
 ## Pinned action column
