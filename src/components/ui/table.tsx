@@ -9,7 +9,7 @@ import type { SlotNameProps } from '@/types';
 import * as React from 'react';
 
 const bleedEdges =
-    '-mx-6 w-[calc(100%+3rem)] rounded-none bg-transparent shadow-none ring-0 backdrop-blur-none [&_td:first-child]:pl-6 [&_td:last-child]:pr-6 [&_th:first-child]:pl-6 [&_th:last-child]:pr-6';
+    'mx-[calc(var(--card-inset,--spacing(6))*-1)] w-[calc(100%+var(--card-inset,--spacing(6))*2)] rounded-none bg-transparent shadow-none ring-0 backdrop-blur-none [&_td:first-child]:pl-[var(--card-inset,--spacing(6))] [&_td:last-child]:pr-[var(--card-inset,--spacing(6))] [&_th:first-child]:pl-[var(--card-inset,--spacing(6))] [&_th:last-child]:pr-[var(--card-inset,--spacing(6))]';
 
 interface TableProps
     extends React.HTMLAttributes<HTMLTableElement>, SlotNameProps {

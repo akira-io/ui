@@ -3,7 +3,12 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { Card } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardFooter,
+    CardHeader,
+} from '@/components/ui/card';
 import { elevatedSurface, flatSurface, surfaceRadius } from '@/lib/language';
 import { cn } from '@/lib/utils';
 
@@ -149,5 +154,35 @@ describe('a flat card that is also inset', () => {
 
         expect(card().dataset.flat).toBe('true');
         expect(card().dataset.inset).toBe('true');
+    });
+});
+
+describe('the padding axis', () => {
+    it.each([
+        ['none', 'py-0', '[--card-inset:--spacing(6)]'],
+        ['sm', 'py-4', '[--card-inset:--spacing(4)]'],
+        ['md', 'py-6', '[--card-inset:--spacing(6)]'],
+        ['lg', 'py-8', '[--card-inset:--spacing(8)]'],
+    ] as const)('sets both axes at %s', (padding, vertical, inset) => {
+        render(<Card padding={padding} data-testid="card" />);
+
+        expect(classes()).toContain(vertical);
+        expect(classes()).toContain(inset);
+    });
+
+    it.each([
+        ['CardHeader', CardHeader],
+        ['CardContent', CardContent],
+        ['CardFooter', CardFooter],
+    ])('gives %s the inset of the card it sits in', (_name, Part) => {
+        render(<Part data-testid="card" />);
+
+        expect(classes()).toContain('px-[var(--card-inset,--spacing(6))]');
+    });
+
+    it('lets a caller set the side padding of the content', () => {
+        render(<CardContent className="px-5" data-testid="card" />);
+
+        expect(classes()).toEqual(['px-5']);
     });
 });
