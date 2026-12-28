@@ -152,6 +152,17 @@ describe('the settings field set', () => {
         expect(screen.getByText('Payment method')).toBeTruthy();
     });
 
+    it('gives the label its own line, so the gap to the control applies', () => {
+        render(<TextField label="Terminal name" value="" onChange={vi.fn()} />);
+
+        const label = screen.getByText('Terminal name');
+
+        expect(label.className.split(/\s+/)).toContain('block');
+        expect(label.parentElement?.className.split(/\s+/)).toContain(
+            'space-y-2',
+        );
+    });
+
     it('marks a required field on the label without announcing the asterisk', () => {
         render(
             <TextField

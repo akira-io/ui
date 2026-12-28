@@ -41,7 +41,7 @@ export function SettingsField({
             className={cn('space-y-2 py-1', className)}
             data-slot={slotName}
         >
-            <Label htmlFor={fieldId}>
+            <Label htmlFor={fieldId} className="block">
                 {label}
                 {required && (
                     <span

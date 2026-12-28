@@ -59,7 +59,7 @@ export function LocalizedFields({
 
                             return (
                                 <div key={field.name} className="space-y-2">
-                                    <Label htmlFor={fieldId}>
+                                    <Label htmlFor={fieldId} className="block">
                                         {field.label}
                                     </Label>
                                     {field.type === 'textarea' ? (

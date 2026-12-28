@@ -135,7 +135,7 @@ export function ToggleRow({
             <div className="space-y-0.5">
                 <Label
                     htmlFor={id}
-                    className="text-sm font-medium text-foreground"
+                    className="text-sm font-medium block text-foreground"
                 >
                     {label}
                 </Label>
