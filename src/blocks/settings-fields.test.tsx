@@ -163,6 +163,14 @@ describe('the settings field set', () => {
         );
     });
 
+    it('adds no padding of its own to the margin of its container', () => {
+        render(<TextField label="Terminal name" value="" onChange={vi.fn()} />);
+
+        const field = screen.getByText('Terminal name').parentElement;
+
+        expect(field?.className).toBe('space-y-2');
+    });
+
     it('marks a required field on the label without announcing the asterisk', () => {
         render(
             <TextField

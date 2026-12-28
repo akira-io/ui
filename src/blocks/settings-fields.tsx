@@ -38,7 +38,7 @@ export function SettingsField({
     return (
         <div
             data-invalid={error ? true : undefined}
-            className={cn('space-y-2 py-1', className)}
+            className={cn('space-y-2', className)}
             data-slot={slotName}
         >
             <Label htmlFor={fieldId} className="block">
